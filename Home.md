@@ -131,4 +131,43 @@ private CallbackManager callbackManager;
 
 
 ## Login Using Login Manager
+* In onclick button event add
+``` Java
+    //"user_friends" this will return only the common friends using this app
+    LoginManager.getInstance().logInWithReadPermissions(MainActivity.this,
+            Arrays.asList("public_profile", "user_friends", "email"));
+```
+* Then at “OnCreate” we need to registerCallback to loginManager
+
+``` Java
+   LoginManager.getInstance().registerCallback(callbackManager, new FacebookCallback<LoginResult>() {
+    @Override
+    public void onSuccess(LoginResult loginResult) {
+        btnShowFriendsList.setVisibility(View.VISIBLE);
+        tvLoginResult.setText( "Success Login" + "\n"+
+                        "User = " + loginResult.getAccessToken().getUserId() + "\n" +
+                        "Token = " + loginResult.getAccessToken().getToken()
+        );
+    }
+
+    @Override
+    public void onCancel() {
+
+    }
+
+    @Override
+    public void onError(FacebookException e) {
+
+    }
+});
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+//        super.onActivityResult(requestCode, resultCode, data);
+        //to pass Results to your facebook callbackManager
+        callbackManager.onActivityResult(requestCode, resultCode, data);
+    }
+
+```
+
 ## Display Friends list
